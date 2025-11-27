@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Todolist.com</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-text">
+          <h1>Todo Done</h1>hx
+          <p id="date"></p>
+        </div>
+        <div class="progress-circle" id="progress"></div>
+      </div>
+
+      <div class="input-section">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Add a new task"
+        />
+        <button onclick="openModal()">+</button>
+      </div>
+
+      <div class="list-header">Task List</div>
+
+      <div id="todoList">
+      </div>
+
+      <div class="table-section">
+        <div class="table-header">
+          <h2>Completed Tasks</h2>
+          <button class="reload-btn" onclick="loadCompletedTasks()">
+            Reload
+          </button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Event Name</th>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="completedTableBody">
+            <tr>
+              <td colspan="4" class="no-data">No completed tasks yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="taskModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">Add New Task</div>
+        <div class="form-group">
+          <label>Event Name</label>
+          <input type="text" id="eventName" placeholder="Event Name" />
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="eventDate" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            id="eventDescription"
+            placeholder="Enter description"
+          ></textarea>
+        </div>
+        <div class="modal-buttons">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button class="btn-save" onclick="saveTask()">Save Task</button>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
